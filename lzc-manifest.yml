@@ -1,0 +1,47 @@
+lzc-sdk-version: "0.1"
+name: bewCloud
+package: xyz.mxue.bewcloud
+version: 0.0.1
+description: Nextcloud 和 ownCloud 的更简单替代方案，使用 Fresh 以 TypeScript 和 Deno 构建。�� ��
+homepage: https://github.com/bewcloud/bewcloud
+author: bewcloud
+application:
+  subdomain: bewcloud
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://website.xyz.mxue.bewcloud.lzcapp:8000/
+services:
+  website:
+    image: registry.lazycat.cloud/mxuexxmy/bewcloud/bewcloud:bec6c2ec67c63ad4
+    environment:
+      - PORT=8000
+      - BASE_URL=https://bewcloud.${LAZYCAT_BOX_DOMAIN}
+      - POSTGRESQL_HOST=postgresql
+      - POSTGRESQL_USER=postgres
+      - POSTGRESQL_PASSWORD=fake
+      - POSTGRESQL_DBNAME=bewcloud
+      - POSTGRESQL_PORT=5432
+      - POSTGRESQL_CAFILE=
+      - JWT_SECRET=fake
+      - PASSWORD_SALT=fake
+      - BREVO_API_KEY=fake
+      - CONFIG_ALLOW_SIGNUPS=false
+      - CONFIG_ENABLED_APPS=news,notes,photos,expenses
+      - CONFIG_FILES_ROOT_PATH=data-files
+      - CONFIG_ENABLE_EMAILS=false
+      - CONFIG_ENABLE_FOREVER_SIGNUP=true
+      - HELP_EMAIL=help@bewcloud.com
+    binds:
+      - /lzcapp/var/data-files:/app/data-files
+  postgresql:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:3bfc4b01f07e69e0
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=fake
+      - POSTGRES_DB=bewcloud
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data

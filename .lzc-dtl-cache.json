@@ -1,0 +1,47 @@
+{
+  "name": "bewCloud",
+  "package": "xyz.mxue.bewcloud",
+  "description": "Nextcloud 和 ownCloud 的更简单替代方案，使用 Fresh 以 TypeScript 和 Deno 构建。�� ��",
+  "homepage": "https://github.com/bewcloud/bewcloud",
+  "author": "bewcloud",
+  "app_features": [],
+  "subdomain": "bewcloud",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "website_127.0.0.1_8000": {
+      "use": false
+    },
+    "postgresql_127.0.0.1_5432": {
+      "use": false
+    },
+    "website_8000_8000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "postgresql_5432_5432": {
+      "use": false
+    }
+  },
+  "image_ghcr.io_bewcloud_bewcloud_main": {
+    "originalImage": "ghcr.io/bewcloud/bewcloud:main",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/bewcloud/bewcloud:bec6c2ec67c63ad4",
+    "timestamp": "2025-04-02T16:29:37.142Z"
+  },
+  "website_volume_/app/data-files_action": "emptyDir",
+  "website_volume_/app/data-files_location": "app_data",
+  "image_postgres_15": {
+    "originalImage": "postgres:15",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:3bfc4b01f07e69e0",
+    "timestamp": "2025-04-02T16:40:34.916Z"
+  },
+  "postgresql_volume_bewcloud-db_/var/lib/postgresql/data_action": "emptyDir",
+  "postgresql_volume_/var/lib/postgresql/data_location": "app_data"
+}
